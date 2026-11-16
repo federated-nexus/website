@@ -8,12 +8,12 @@ import "../styles/page.css"
 >
     <form method="post" action="https://register.federated.nexus">
         <label>
-            Username (alphanumeric only, no spaces)
+            Username (letters, numbers, _ . and -, starting with a letter)
             <input
                 name="username"
                 type="text"
                 required
-                pattern="^[A-Za-z0-9]+$"
+                pattern="[A-Za-z][A-Za-z0-9_.\-]{0,63}"
             />
         </label>
 

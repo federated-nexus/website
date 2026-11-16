@@ -1,0 +1,155 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro"
+import "../styles/page.css"
+---
+
+<StarlightPage
+    frontmatter={{ title: "Migrate Your Account", template: "splash" }}
+>
+    <section id="login">
+        <p>
+            Log in with your old Federated Nexus username and password to move
+            your account to <a href="https://account.federated.nexus"
+                >account.federated.nexus</a
+            >. Your username, rooms and messages stay the same.
+        </p>
+
+        <form>
+            <label>
+                Username
+                <input
+                    name="username"
+                    type="text"
+                    autocomplete="username"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    required
+                />
+            </label>
+            <label>
+                Password
+                <input
+                    name="password"
+                    type="password"
+                    autocomplete="current-password"
+                    required
+                />
+            </label>
+
+            <noscript class="error">
+                This form will not function without JavaScript.
+            </noscript>
+            <span class="error"></span>
+            <button type="submit"><span>Continue</span></button>
+        </form>
+
+        <p>
+            Forgot your password? Email <a href="mailto:info@federated.nexus"
+                >info@federated.nexus</a
+            >.
+        </p>
+    </section>
+
+    <section id="email" hidden>
+        <p>
+            You're migrating <strong id="user-id"></strong>. Enter your email
+            address. We'll send you a link to set up how you log in, and it's
+            where account recovery emails will go.
+        </p>
+
+        <form>
+            <input type="hidden" name="session" />
+            <label>
+                Email
+                <input
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    required
+                />
+            </label>
+
+            <span class="error"></span>
+            <button type="submit"><span>Send link</span></button>
+        </form>
+    </section>
+
+    <section id="done" hidden>
+        <p>
+            We've sent a link to <strong id="sent-to"></strong> to set up how you
+            log in. It expires in an hour.
+        </p>
+        <p>
+            Didn't get it? Check your spam folder, or start again from the
+            <a href="https://account.federated.nexus">login page</a>.
+        </p>
+    </section>
+</StarlightPage>
+
+<script>
+    const api = "https://auth.federated.nexus"
+
+    const login = document.querySelector("#login") as HTMLElement
+    const email = document.querySelector("#email") as HTMLElement
+    const done = document.querySelector("#done") as HTMLElement
+
+    for (const error of document.querySelectorAll<HTMLElement>("span.error")) {
+        error.style.display = "none"
+    }
+
+    const submit = async (step: HTMLElement, path: string) => {
+        const form = step.querySelector("form")!
+        const error = form.querySelector("span.error") as HTMLSpanElement
+        const button = form.querySelector("button")!
+        error.style.display = "none"
+        button.disabled = true
+
+        try {
+            const res = await fetch(api + path, {
+                method: "POST",
+                body: new URLSearchParams(
+                    new FormData(form) as unknown as Record<string, string>,
+                ),
+            })
+            const data = await res.json().catch(() => ({}))
+            if (!res.ok) {
+                throw new Error(
+                    data.error ?? "Something went wrong. Try again later.",
+                )
+            }
+            return data
+        } catch (err: any) {
+            error.style.display = ""
+            error.textContent =
+                err instanceof TypeError
+                    ? "Couldn't connect. Try again later."
+                    : err.message
+            return null
+        } finally {
+            button.disabled = false
+        }
+    }
+
+    login.querySelector("form")!.addEventListener("submit", async (e) => {
+        e.preventDefault()
+        const data = await submit(login, "/migrate/login")
+        if (!data) return
+
+        email.querySelector<HTMLInputElement>('[name="session"]')!.value =
+            data.session
+        document.querySelector("#user-id")!.textContent = data.userId
+        login.hidden = true
+        email.hidden = false
+        email.querySelector<HTMLInputElement>('[name="email"]')!.focus()
+    })
+
+    email.querySelector("form")!.addEventListener("submit", async (e) => {
+        e.preventDefault()
+        const data = await submit(email, "/migrate")
+        if (!data) return
+
+        document.querySelector("#sent-to")!.textContent = data.email
+        email.hidden = true
+        done.hidden = false
+    })
+</script>

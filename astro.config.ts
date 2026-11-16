@@ -32,7 +32,6 @@ export default defineConfig({
                     autogenerate: { directory: "services" },
                 },
                 { slug: "donate" },
-                { slug: "change-password" },
                 { slug: "tos" },
                 { slug: "code" },
                 { slug: "privacy-policy" },
