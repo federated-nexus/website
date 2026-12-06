@@ -13,36 +13,41 @@ Matrix has many parallels to Discord, but also some important differences. This 
 
 ## Choosing a Client
 
-Matrix is purely a protocol, and you can use any "client" you want. Clients are front-ends for Matrix, and they are the way you actually see messages and join rooms. There are countless clients, but we recommend one of the following for the best possible experience:
+Matrix is purely a protocol, and you can use any "client" you want. Clients are front-ends for Matrix, and they are the way you actually see messages and join rooms. There are countless clients, but we recommend these for the best possible experience:
 
-- [Sable](https://sable.moe) provides a Discord-like UI and has some really useful features. You can use it on the web, or as a PWA.
-- [FluffyChat](https://fluffychat.im) is made with Flutter, so it has great cross-platform support. It's usable on iOS, Android, Linux, Web, etc. It also has some features that Sable doesn't, but I find Sable to be more intuitive.
+| Platform          | Recommended                                                                    | Also Good                         |
+| ----------------- | ------------------------------------------------------------------------------ | --------------------------------- |
+| Desktop & Android | [Nexus](https://git.federated.nexus/Nexus/nexus)                               | [Element X](https://element.io/) |
+| iOS               | [Element X](https://element.io/)                                               |                                   |
+| Web               | [Sable](https://sable.moe), hosted by us at https://app.federated.nexus |                                   |
+
+- [Nexus](https://git.federated.nexus/Nexus/nexus) is our own simple and user-friendly client, built with Flutter. You can download it from the [latest release](https://git.federated.nexus/Nexus/nexus/releases/latest), or on Linux, install it with Flatpak:
+    ```bash
+    flatpak install --user https://nexus.federated.nexus/flatpak/nexus.flatpakref
+    ```
+- [Element X](https://element.io/) is a fast, polished client from the Matrix developers, available on the App Store and Google Play.
+- [Sable](https://sable.moe) provides a Discord-like UI and has some really useful features. Our instance at https://app.federated.nexus is already set up for Federated Nexus, and you can install it as a PWA.
 
 ## How to Use
 
-The process of signing into your Federated Nexus Matrix account depends on what client you use. I will be showcasing Sable here, but the process isn't too different between clients. You can find the Federated Nexus instance of Sable here: https://app.federated.nexus
-
 ### Logging In
 
-Firstly, make sure that `federated.nexus`, is set as your "Homeserver". The field shows as a dropdown on desktop, but you must type it in manually.
+Federated Nexus accounts are managed at [account.federated.nexus](https://account.federated.nexus), so you log in there instead of typing your password into your client. See [Your Account](../account/) for more.
 
-![The Sable login page, showing "federated.nexus" as the value for "Homeserver"](../../../images/matrix/homeserver.png)
+- **Sable**: open https://app.federated.nexus and choose to log in with Federated Nexus.
+- **Nexus and Element X**: enter `federated.nexus` as your homeserver (or server), then continue to log in.
 
-Then, just enter your username and password, and hit log in!
+Either way, you'll be sent to the Federated Nexus login page. Enter your username and password, and you'll be returned to your client, logged in.
 
-### Joining the Community Room
+If your account was made before we switched to a shared login, [migrate it](/migrate/) first.
 
-After logging in, you should notice a notification in your inbox, in the bottom left corner of your screen:
+### Joining the Community
 
-![An inbox icon, with a badge that marks one notification](../../../images/matrix/badge.png)
+New accounts are automatically added to the Federated Nexus space, so you'll see it in your client right after you first log in. From there, join the [community room](https://matrix.to/#/#community:federated.nexus) to say hi!
 
-Click the notification, and you will be greeted with the invites page. Click public, which has a notification next to it.
+### Voice and Video Calls
 
-![The Sable invites page, showing no Primary invites, but one Public invite](../../../images/matrix/invite.png)
-
-From there, accept the invitation to the "Federated Nexus Community" room, and you're good to go!
-
-![The Sable invites page, showing an invite from NexusBot to the Federated Nexus Community room](../../../images/matrix/accept.png)
+We host the backend for Matrix's new calling system (MatrixRTC, the same system used by Element Call), so you can make voice and video calls in clients that support it, like Element X.
 
 ## Homeserver
 
