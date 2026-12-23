@@ -1,0 +1,75 @@
+---
+const buttons: { href: string; src: string; alt: string }[] = [
+    {
+        href: "https://timedout.uk",
+        src: "/88x31s/timedout.uk.gif",
+        alt: "timedout.uk",
+    },
+    {
+        href: "https://logandevine.com",
+        src: "/88x31s/logandevine.com.gif",
+        alt: "logandevine.com",
+    },
+    {
+        href: "https://que.trolling.win",
+        src: "/88x31s/que.trolling.win.png",
+        alt: "que.trolling.win",
+    },
+    {
+        href: "https://s1lv3r.codes",
+        src: "/88x31s/s1lv3r.codes.gif",
+        alt: "s1lv3r.codes",
+    },
+    {
+        href: "https://gingershaped.computer",
+        src: "/88x31s/gingershaped.computer.png",
+        alt: "gingershaped.computer",
+    },
+    { href: "https://matrix.org", src: "/88x31s/matrix.gif", alt: "Matrix" },
+    {
+        href: "https://nixos.org",
+        src: "/88x31s/nixos.gif",
+        alt: "Powered by NixOS",
+    },
+    {
+        href: "https://librewolf.net",
+        src: "/88x31s/librewolf.png",
+        alt: "Switch to LibreWolf",
+    },
+]
+---
+
+<section class="wall not-content">
+    {
+        buttons.map(({ href, src, alt }) => (
+            <a href={href} rel="noopener noreferrer" target="_blank">
+                <img
+                    src={src}
+                    alt={alt}
+                    title={alt}
+                    width="88"
+                    height="31"
+                    loading="lazy"
+                    decoding="async"
+                />
+            </a>
+        ))
+    }
+</section>
+
+<style>
+    .wall {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+    }
+
+    a {
+        display: block;
+        line-height: 0;
+    }
+
+    img {
+        image-rendering: pixelated;
+    }
+</style>
